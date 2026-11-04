@@ -1,4 +1,4 @@
-# ERP Odoo 20 Community
+# Odoo-Promodis-labs — ERP Odoo 20 Community
 
 Environnement local Windows : Odoo 20, PostgreSQL 16 et Docker Compose v2.
 L'image officielle `odoo:20.0` fournit la version Community.
