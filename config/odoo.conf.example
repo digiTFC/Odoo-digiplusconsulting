@@ -1,0 +1,11 @@
+[options]
+admin_passwd = __ADMIN_PASSWORD__
+data_dir = /var/lib/odoo
+addons_path = /mnt/extra-addons/custom,/mnt/extra-addons/third-party
+http_interface = 0.0.0.0
+http_port = 8069
+proxy_mode = False
+list_db = True
+dbfilter = ^tenant_[a-z0-9_]+$
+workers = 0
+log_level = info

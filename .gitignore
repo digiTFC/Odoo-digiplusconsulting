@@ -1,0 +1,10 @@
+.env
+secrets/*
+!secrets/.gitkeep
+config/odoo.conf
+backups/*
+!backups/.gitkeep
+__pycache__/
+*.py[cod]
+.venv/
+.idea/
