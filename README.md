@@ -63,4 +63,6 @@ L'accès HTTP est limité à la machine locale et PostgreSQL n'expose aucun port
 
 Les tags `20.0` et `16` reçoivent des mises à jour. Pour un déploiement reproductible, figer les images par digest après validation. Une montée de version majeure d'Odoo exige une migration des bases ; changer simplement le tag ne suffit pas.
 
+Le [guide de recette et de mise en service DigiPlus](docs/recette-digiplus.md) décrit l’instance de test, la reprise des exports Excel ou CSV et les vérifications avant bascule.
+
 Référence : [image Docker officielle Odoo](https://hub.docker.com/_/odoo).

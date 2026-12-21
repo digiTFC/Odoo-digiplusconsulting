@@ -1,0 +1,51 @@
+name: multitenant-erp-recette
+
+services:
+  odoo:
+    command: [odoo, --max-cron-threads=0]
+    ports: !reset []
+    volumes:
+      - ./addons/custom:/mnt/extra-addons/custom:ro
+
+  proxy:
+    image: nginx:stable-alpine
+    restart: unless-stopped
+    depends_on:
+      odoo:
+        condition: service_healthy
+        restart: true
+    ports:
+      - "127.0.0.1:${ODOO_RECETTE_PORT:-8070}:8080"
+    networks:
+      - default
+      - frontend
+    configs:
+      - source: recette_proxy
+        target: /etc/nginx/conf.d/default.conf
+
+networks:
+  default:
+    internal: true
+  frontend:
+
+configs:
+  recette_proxy:
+    content: |
+      map $$http_upgrade $$connection_upgrade {
+          default upgrade;
+          '' close;
+      }
+
+      server {
+          listen 8080;
+          client_max_body_size 0;
+          proxy_read_timeout 300s;
+
+          location / {
+              proxy_pass http://odoo:8069;
+              proxy_http_version 1.1;
+              proxy_set_header Host $$http_host;
+              proxy_set_header Upgrade $$http_upgrade;
+              proxy_set_header Connection $$connection_upgrade;
+          }
+      }

@@ -4,6 +4,8 @@ secrets/*
 config/odoo.conf
 backups/*
 !backups/.gitkeep
+imports/*
+!imports/.gitkeep
 __pycache__/
 *.py[cod]
 .venv/
